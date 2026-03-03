@@ -1,0 +1,53 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthMessage {
+  message: String!
+}
+
+type AuthToken {
+  token: String!
+}
+
+type Query {
+  ping: String!
+}
+
+type Mutation {
+  registerAuth(createAuthInput: CreateAuthInput!): AuthMessage!
+  verifyAuth(verifyInput: VerifyInput!): AuthToken!
+  loginAuth(loginInput: LoginAuthInput!): AuthToken!
+  resendOtpAuth(email: String!): AuthMessage!
+  forgotPasswordAuth(forgotPasswordInput: ForgotPasswordInput!): AuthMessage!
+}
+
+input CreateAuthInput {
+  username: String!
+  email: String!
+  password: String!
+  role: String! = "user"
+  otp: String
+  otpTime: DateTime
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input VerifyInput {
+  email: String!
+  otp: String!
+}
+
+input LoginAuthInput {
+  email: String!
+  password: String!
+}
+
+input ForgotPasswordInput {
+  email: String!
+  otp: String!
+  newPassword: String!
+}
